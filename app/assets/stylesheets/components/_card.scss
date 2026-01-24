@@ -1,0 +1,8 @@
+@use "../base/tokens" as *;
+
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 20px;
+}

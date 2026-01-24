@@ -1,0 +1,32 @@
+@use "../base/tokens" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: $radius;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn--primary {
+  background: $primary;
+  color: #06101a;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: $border;
+  color: $text;
+}
+
+.btn--link {
+  background: none;
+  border: none;
+  color: $primary;
+  padding: 0;
+}

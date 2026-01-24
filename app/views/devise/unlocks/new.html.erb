@@ -1,16 +1,21 @@
-<h2>Resend unlock instructions</h2>
+<h1 class="auth__title">Unlock account</h1>
+<p class="auth__hint">We’ll resend instructions to unlock your account.</p>
 
-<%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<div class="card">
+  <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email,
+            class: "input",
+            autofocus: true,
+            autocomplete: "email" %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Resend unlock instructions" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+    <div class="form-row">
+      <%= f.submit "Resend unlock instructions", class: "btn btn--primary" %>
+      <%= link_to "Back to sign in", new_user_session_path, class: "btn btn--link" %>
+    </div>
+  <% end %>
+</div>

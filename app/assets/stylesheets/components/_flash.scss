@@ -1,0 +1,18 @@
+@use "../base/layout";
+@use "../base/tokens" as *;
+
+.flash {
+  @include layout.container;
+  margin-top: 12px;
+}
+
+.flash__item {
+  border-radius: $radius;
+  border: 1px solid $border;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.04);
+  margin-bottom: 10px;
+}
+
+.flash__item--alert { border-color: rgba(255,77,109,0.4); }
+.flash__item--notice { border-color: rgba(43,130,255,0.35); }

@@ -1,0 +1,33 @@
+@use "../base/tokens" as *;
+
+.form-group { margin-bottom: 14px; }
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: $muted;
+  font-size: 13px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: $radius;
+  border: 1px solid $border;
+  background: rgba(255,255,255,0.02);
+  color: $text;
+  outline: none;
+}
+
+.input:focus {
+  border-color: rgba(43,130,255,0.7);
+  box-shadow: 0 0 0 3px rgba(43,130,255,0.15);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
