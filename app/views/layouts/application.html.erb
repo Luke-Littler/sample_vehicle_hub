@@ -23,9 +23,49 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-    <%= yield %>
+  <body class="<%= devise_controller? ? "is-auth" : "is-app" %>">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="brand">
+            <span>Luke Littler</span>
+            <span class="brand__badge">Sample Vehicle Hub</span>
+          </div>
+
+          <div>
+            <% if user_signed_in? %>
+              <span style="color: rgba(255,255,255,0.7); font-size: 13px;"><%= current_user.email %></span>
+            <% end %>
+          </div>
+        </div>
+      </header>
+
+      <% if flash.any? %>
+        <div class="flash">
+          <% flash.each do |type, msg| %>
+            <div class="flash__item flash__item--<%= type %>"><%= msg %></div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if devise_controller? %>
+        <main class="main-content">
+          <div class="page auth">
+            <div class="auth__wrap">
+              <%= yield %>
+            </div>
+          </div>
+        </main>
+      <% else %>
+        <div class="main">
+          <aside class="sidebar"></aside>
+          <main class="main-content">
+            <div class="page">
+              <%= yield %>
+            </div>
+          </main>
+        </div>
+      <% end %>
+    </div>
   </body>
 </html>

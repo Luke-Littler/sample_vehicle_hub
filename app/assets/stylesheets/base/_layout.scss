@@ -1,0 +1,76 @@
+@use "tokens" as *;
+
+@mixin container {
+  max-width: $container;
+  margin: 0 auto;
+  padding: 0 $gutter;
+}
+
+body {
+  margin: 0;
+  font-family: $font;
+  background: $bg;
+  color: $text;
+}
+
+.container {
+  @include container;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  height: $topbar-h;
+  background: $surface-2;
+  border-bottom: 1px solid $border;
+  display: flex;
+  align-items: center;
+}
+
+.topbar__inner {
+  @extend .container;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand__badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid $border;
+  color: $muted;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: $sidebar-w 1fr;
+  min-height: calc(100vh - #{$topbar-h});
+}
+
+.sidebar {
+  background: $surface-2;
+  border-right: 1px solid $border;
+  padding-top: 8px;
+}
+
+.main-content {
+  padding: 24px 0;
+}
+
+.page {
+  @extend .container;
+}

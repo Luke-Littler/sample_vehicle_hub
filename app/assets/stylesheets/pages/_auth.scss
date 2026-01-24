@@ -1,0 +1,46 @@
+@use "../base/tokens" as *;
+
+.auth {
+  display: grid;
+  place-items: center;
+  padding: 40px 0;
+}
+
+.auth__wrap {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth__title {
+  margin: 0 0 14px 0;
+  font-size: 22px;
+}
+
+.auth__hint {
+  margin: 0 0 18px 0;
+  color: $muted;
+  font-size: 13px;
+}
+
+.auth-links {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.auth-link {
+  font-size: 14px;
+  color: $muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.auth-links__divider {
+  height: 1px;
+  background: $border;
+  margin: 12px 0;
+}
