@@ -53,7 +53,10 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  # Factrory bot [https://github.com/thoughtbot/factory_bot_rails]
+  # Rspec testing [https://github.com/rspec/rspec-rails]
+  gem "rspec-rails"
+
+  # Factory bot [https://github.com/thoughtbot/factory_bot_rails]
   gem "factory_bot_rails"
 end
 
@@ -63,8 +66,6 @@ group :development do
 end
 
 group :test do
-  # Rspec testing [https://github.com/rspec/rspec-rails]
-  gem "rspec-rails"
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
