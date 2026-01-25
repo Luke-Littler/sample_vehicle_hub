@@ -64,6 +64,9 @@ group :development, :test do
 
   # Factory bot [https://github.com/thoughtbot/factory_bot_rails]
   gem "factory_bot_rails"
+
+  # Faker for generating fake data [https://github.com/faker-ruby/faker]
+  gem "faker"
 end
 
 group :development do
@@ -75,6 +78,8 @@ group :development do
 end
 
 group :test do
+  # Shoulda matchers for concise model tests [https://github.com/thoughtbot/shoulda-matchers]
+  gem "shoulda-matchers", "~> 5.0"
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
