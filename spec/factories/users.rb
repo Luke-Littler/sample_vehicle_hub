@@ -5,7 +5,7 @@ FactoryBot.define do
     email      { Faker::Internet.unique.email(domain: "vehiclehub.co.uk") }
     password   { "password" }
     confirmed_at { Time.current }
-    
+
     trait :admin do
       role { :admin }
     end
